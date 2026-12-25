@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO (owner): once the live domain is known, replace YOUR-DOMAIN and remove the leading "#" on the next line.
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
