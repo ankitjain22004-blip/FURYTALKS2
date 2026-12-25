@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Fury Talks — responsive refinements (loaded last).
+   Only comfortable tap targets for touch/tablet screens. Colours, fonts, layout and the desktop (mouse) design are unchanged.
+   ========================================================================== */
+@media (pointer:coarse), (max-width:1199px){
+  .ft-nav-toggle{min-height:44px}
+  #initiatives .ft-icard-body .ft-btn,.ft-btn.ft-panel-back,.ft-panel-back{min-height:44px!important}
+  #site-footer .ft-footer-group ul{gap:0}
+  #site-footer .ft-footer-group li a{min-height:44px;align-items:center}
+  #site-footer .ft-footer-socials a,#site-footer .ft-footer-socials .is-inactive{min-height:44px;min-width:44px}
+  .ft-card a.text-link{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* Participation Opportunities has 3 cards: on two-column (tablet) widths the last one spans the row so no empty slot remains */
+@media (min-width:600px) and (max-width:979px){
+  .ft-part-grid.ft-grid.c3>:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* Phones held sideways: a slimmer header so it does not take a fifth of the screen */
+@media (max-height:500px) and (orientation:landscape){
+  #site-header,.site-shell>.ft-nav{height:56px!important}
+  #site-header .ft-logo-image{width:118px!important}
+}

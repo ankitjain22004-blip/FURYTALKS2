@@ -1,0 +1,155 @@
+/* Fury Talks – polish pass 2: shorter hero, About > Learn More tabs, Our Team, Speaker cards.
+   Uses ONLY the existing palette (charcoal #14181d/#171717, cream #f7f4ef, red #c9271e/#ef5146) and the existing fonts, radius and shadows. */
+
+/* ---------- hero: short and clean ---------- */
+.ft-hero-copy{max-width:480px;margin-top:1.25rem}
+.ft-hero-copy p{font-size:clamp(15px,1.5vw,17px);line-height:1.65;color:rgba(255,255,255,.86)}
+
+/* ---------- About: one Learn More button ---------- */
+.ft-learn-cta{margin-top:1.75rem}
+.ft-btn-ghost{color:#171717}
+.ft-btn-ghost:hover{color:#f7f4ef}
+.ft-learn{padding-top:.5rem}
+.ft-learn-label{color:#c9271e;margin:1.5rem 0 .9rem}
+.ft-learn-tabs{margin-top:0;gap:.6rem}
+.ft-learn-tabs .ft-topic{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:.85rem;padding:.95rem 1.05rem}
+.ft-learn-tabs .ft-topic strong{font-size:1.02rem;line-height:1.2}
+.ft-learn-tabs .ft-topic .eyebrow{font-size:11px}
+@media (max-width:599px){.ft-learn-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-learn-tabs .ft-topic:last-child{grid-column:1/-1}.ft-learn-tabs .ft-topic{padding:.85rem .8rem}.ft-learn-tabs .ft-topic strong{font-size:.95rem}}
+.ft-learn-tabs .ft-topic[aria-expanded=true]{box-shadow:0 14px 30px -14px rgba(201,39,30,.65)}
+.ft-moved{padding-bottom:1.5rem;margin-bottom:1.75rem;border-bottom:1px solid rgba(23,23,23,.14)}
+.ft-moved .eyebrow{color:#c9271e;margin:0 0 .9rem}
+
+/* ---------- shared card pieces ---------- */
+.ft-team-title{font-weight:400;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.04em;margin:.2rem 0 .9rem}
+.ft-team-title em{font-style:italic;color:#c9271e}
+.is-dark .ft-team-title em{color:#ef5146}
+
+/* ---------- Our Team (7 cards, 4 + 3 on desktop) ---------- */
+.ft-team{margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid rgba(23,23,23,.14)}
+.ft-team-head{max-width:640px;margin:0 auto clamp(1.75rem,3.5vw,2.75rem);text-align:center}
+.ft-team-head .ft-p{margin-left:auto;margin-right:auto}
+.ft-team-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1.25rem}
+.ft-tcard{position:relative;display:flex;flex-direction:column;min-width:0;background:#fffdf9;border:1px solid rgba(23,23,23,.12);border-radius:4px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(23,23,23,.4);transition:transform .3s,box-shadow .3s,border-color .3s}
+.ft-tcard:hover{transform:translateY(-5px);border-color:#c9271e;box-shadow:0 24px 44px -24px rgba(23,23,23,.55)}
+.ft-tcard-photo{aspect-ratio:4/5;overflow:hidden;background:#171717;position:relative}
+.ft-tcard-photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#c9271e}
+.ft-tcard-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .5s}
+.ft-tcard:hover .ft-tcard-photo img{transform:scale(1.04)}
+.ft-tcard-body{padding:1.1rem 1.15rem 1.35rem}
+.ft-tcard-name{font-size:1.3rem;font-weight:400;line-height:1.15;letter-spacing:-.02em;margin:0 0 .4rem;color:#171717}
+.ft-tcard-role{color:#c9271e;font-size:10px;letter-spacing:.14em;margin:0 0 .75rem}
+.ft-tcard-bio{margin:0;font-size:14px;line-height:1.65;color:#46433f}
+@media (min-width:520px){.ft-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){
+  .ft-team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+  .ft-tcard{flex:0 0 calc((100% - 3rem) / 3)}
+}
+@media (min-width:1180px){.ft-tcard{flex:0 0 calc((100% - 4.5rem) / 4)}}
+
+/* ---------- Event card styles (no longer used by the page) ---------- */
+.ft-evc-kicker{display:flex;align-items:center;gap:.7rem}
+.ft-evc-kicker:before{content:"";width:34px;height:2px;background:#c9271e}
+.ft-evc-list{display:grid;gap:1.5rem;margin-top:.5rem}
+.ft-evc{display:grid;grid-template-columns:1fr;background:linear-gradient(160deg,#1c2229,#14181d);color:#f7f4ef;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.75);position:relative}
+.ft-evc:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:#c9271e;z-index:2}
+.ft-evc-media{position:relative;margin:0;min-height:240px;background:#101418;overflow:hidden}
+.ft-evc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft-evc-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,24,.1) 30%,rgba(14,19,24,.82));pointer-events:none}
+.ft-evc-badge{position:absolute;z-index:1;top:1rem;left:1.25rem;background:#c9271e;color:#fff;font:600 10px/1 var(--app-font-sans);letter-spacing:.16em;text-transform:uppercase;padding:.55rem .8rem}
+.ft-evc-date{position:absolute;z-index:1;left:1.25rem;bottom:1.1rem;display:flex;align-items:flex-end;gap:.7rem;color:#fff}
+.ft-evc-date b{font-size:clamp(3rem,7vw,4.6rem);font-weight:400;line-height:.85;letter-spacing:-.04em}
+.ft-evc-date span{font:500 11px/1.3 var(--app-font-mono);letter-spacing:.16em;text-transform:uppercase;padding-bottom:.3rem}
+.ft-evc-body{padding:clamp(1.4rem,3.2vw,2.6rem)}
+.ft-evc-label{color:#ef5146;margin:0 0 .9rem}
+.ft-evc-title{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:-.04em;margin:0 0 .6rem}
+.ft-evc-edition{margin:0 0 1rem;font:500 11px/1.5 var(--app-font-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ft-evc-loc{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.55rem .95rem .55rem .7rem;border:1px solid rgba(239,81,70,.55);background:rgba(201,39,30,.14);color:#fff;font-weight:600;font-size:15px;border-radius:999px;max-width:100%}
+.ft-evc-loc svg{color:#ef5146;flex:none}
+.ft-evc-tagline{font-size:1.25rem;font-style:italic;color:#ef5146;margin:0 0 .9rem}
+.ft-evc-desc{font-size:14px;line-height:1.7;color:rgba(255,255,255,.74);margin:0 0 .8rem;max-width:58ch}
+.ft-evc-facts{display:grid;grid-template-columns:1fr;gap:.75rem;margin:1.4rem 0 1.1rem}
+.ft-evc-fact{display:flex;gap:.8rem;align-items:flex-start;padding:.85rem .95rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:4px;min-width:0}
+.ft-evc-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(201,39,30,.2);color:#ef5146}
+.ft-evc-fact dt{color:rgba(255,255,255,.5);font-size:10px;margin:0 0 .25rem}
+.ft-evc-fact dd{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.ft-evc .ft-soon{color:rgba(255,255,255,.55);font-style:italic}
+.ft-evc-chips{list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.ft-evc-chips li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .75rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:12px;color:rgba(255,255,255,.82)}
+.ft-evc-chips svg{color:#ef5146;flex:none}
+.ft-evc .ft-cta-row .ft-btn{color:#f7f4ef}
+.ft-evc .ft-notice{margin-top:1.25rem;font-size:12.5px}
+@media (min-width:560px){.ft-evc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.ft-evc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.ft-evc-media{min-height:100%}.ft-evc.no-media{grid-template-columns:1fr}}
+.ft-evc.no-media .ft-evc-body{padding-left:clamp(1.6rem,3.4vw,2.8rem)}
+
+/* ---------- Speakers (10 cards, 5 + 5 on desktop) ---------- */
+.ft-speakers-intro{margin:clamp(2.5rem,5vw,4rem) 0 clamp(1.25rem,2.5vw,2rem)}
+.ft-speaker-grid{margin-top:0;padding-top:0;grid-template-columns:1fr;gap:1.25rem;border:0}
+.ft-speaker{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,0,0,.8);transition:transform .3s,border-color .3s,background-color .3s}
+.ft-speaker:hover{transform:translateY(-5px);border-color:#c9271e;background:rgba(255,255,255,.07)}
+.ft-speaker-photo{margin-bottom:0;position:relative}
+.ft-speaker-photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#c9271e}
+.ft-speaker-photo img{object-position:center top;transition:transform .5s}
+.ft-speaker:hover .ft-speaker-photo img{transform:scale(1.04)}
+.ft-speaker>*:not(.ft-speaker-photo){margin-left:1rem;margin-right:1rem}
+.ft-speaker-name{margin-top:1rem;margin-bottom:.35rem;font-size:1.25rem}
+.ft-speaker-role{color:#ef5146;font-size:10px;letter-spacing:.12em;line-height:1.5;margin:0 1rem .3rem}
+.ft-speaker-bio{margin-top:.6rem}
+.ft-speaker .ft-viewbio{margin-top:auto;margin-bottom:1.1rem;align-self:flex-start}
+@media (min-width:480px){.ft-speaker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:800px){.ft-speaker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.ft-speaker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1280px){.ft-speaker-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}}
+@media (prefers-reduced-motion:reduce){.ft-tcard,.ft-speaker,.ft-tcard-photo img,.ft-speaker-photo img{transition:none}.ft-tcard:hover,.ft-speaker:hover{transform:none}}
+
+/* phones: shorter photos so single-column cards are not endlessly tall */
+@media (max-width:479px){
+  .ft-speaker-photo,.ft-tcard-photo{aspect-ratio:1/1}
+  .ft-speaker-photo img,.ft-tcard-photo img{object-position:center 18%}
+}
+
+/* ---------- unified Fury Talks brand palette ----------
+   Warm ivory + charcoal + Fury red. Remove the separate navy/blue treatment so
+   every section feels part of the same visual identity while retaining clear
+   light/dark section contrast for readability. */
+.ft-section.is-cream,
+.ft-section.is-cream.alt {
+  background-color: #f7f4ef;
+  background-image: radial-gradient(rgba(23,23,23,.045) 1px, transparent 1px),
+    radial-gradient(65% 55% at 100% 0%, rgba(201,39,30,.055), transparent 72%);
+}
+.ft-section.is-dark,
+.ft-section.is-blue {
+  background-color: #171717;
+  background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    radial-gradient(60% 60% at 100% 0%, rgba(201,39,30,.13), transparent 68%);
+  color: #f7f4ef;
+}
+.ft-contact {
+  background: #14181d !important;
+  color: #f7f4ef;
+}
+.ft-contact .ft-contact-heading,
+.ft-contact .eyebrow,
+.ft-contact .ft-contact-cols h3,
+.ft-contact .ft-contact-find > h3 { color: #ef5146; }
+.ft-contact .ft-contact-value { color: rgba(247,244,239,.68); }
+.ft-contact .ft-contact-card { border-color: rgba(255,255,255,.18); }
+.ft-contact .ft-contact-card:hover,
+.ft-contact .ft-contact-card:focus-visible { background: rgba(201,39,30,.12); border-color: #ef5146; }
+.ft-footer { background: #101418; }
+.ft-footer-sub,
+.ft-footer-attr,
+.ft-footer-copy,
+.ft-footer-cols h3 { color: rgba(247,244,239,.68); }
+.ft-band { background: linear-gradient(120deg,#101418,#171717); }
+.ft-team-panel { margin-top: 1.75rem; }
+.ft-team-panel .ft-team { margin-top: 0; padding-top: 0; border-top: 0; }
+.ft-team-panel .ft-team-grid { margin-top: 1.5rem; }
+.ft-learn-cta .ft-btn { min-height: 48px; }
+@media (max-width: 600px) {
+  .ft-learn-cta { display: grid; grid-template-columns: 1fr; }
+  .ft-learn-cta .ft-btn { width: 100%; justify-content: center; }
+  .ft-team-panel .ft-team-head { text-align: left; }
+}
